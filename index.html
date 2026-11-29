@@ -167,15 +167,16 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
       </div>
     </div>
     <figure class="up" style="animation-delay:.2s">
-      <div class="photo"><img id="heroImg" src="img/sand.jpg" alt="Sky Tracker in Sand, showing the nearest plane, a Cessna 172, 2.8 km away" width="1400" height="1050"></div>
+      <div class="photo"><img id="heroImg" src="img/grey.jpg" alt="Sky Tracker in Grey on a wooden desk, showing the nearest plane, a Cessna 172, 2.8 km away" width="1400" height="1050"></div>
       <div class="swatches" role="group" aria-label="Case colour">
-        <button class="sw" style="background:#E9E4DA" data-c="sand" aria-pressed="true" aria-label="Sand"></button>
+        <button class="sw" style="background:#6E7378" data-c="grey" aria-pressed="true" aria-label="Grey"></button>
+        <button class="sw" style="background:#1A1B1D" data-c="black" aria-pressed="false" aria-label="Black"></button>
+        <button class="sw" style="background:#5C1622" data-c="burgundy" aria-pressed="false" aria-label="Burgundy"></button>
         <button class="sw" style="background:#1C2230" data-c="night" aria-pressed="false" aria-label="Night"></button>
-        <button class="sw" style="background:#C9D6CF" data-c="sage" aria-pressed="false" aria-label="Sage"></button>
         <button class="sw" style="background:#D86B3D" data-c="clay" aria-pressed="false" aria-label="Clay"></button>
-        <span class="swname" id="swName">SAND</span>
+        <span class="swname" id="swName">GREY</span>
       </div>
-      <figcaption class="cap">Product renders of the final design. The screens are the real firmware output.</figcaption>
+      <figcaption class="cap">Product renders of the final design, next to a regular phone and mug for size. The screens are the real firmware output.</figcaption>
     </figure>
   </div>
 
@@ -200,7 +201,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
 
   <section id="design" class="reveal">
     <div class="eyebrow">THE OBJECT</div>
-    <h2 class="disp h2" style="margin-top:16px">One seamless piece.<br>Leans back just enough.</h2>
+    <h2 class="disp h2" style="margin-top:16px">One seamless piece.<br>Five colours.</h2>
     <div class="gallery">
       <figure><img src="img/close.jpg" alt="Close-up of the screen showing the board of flights overhead" loading="lazy"></figure>
       <figure><img src="img/side.jpg" alt="Side view of the wedge-shaped case, leaning back 15 degrees" loading="lazy"></figure>
@@ -225,7 +226,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
       <div><small>POWER</small><span>USB-C · 5 V</span><i>Cable included, charger not</i></div>
       <div><small>CONNECTION</small><span>2.4 GHZ WI-FI</span></div>
       <div><small>SIZE</small><span>92 × 104 × 46 MM</span><i>One piece, no stand needed</i></div>
-      <div><small>CASE</small><span>SAND · NIGHT · SAGE · CLAY</span></div>
+      <div><small>CASE</small><span>GREY · BLACK · BURGUNDY · NIGHT · CLAY</span></div>
       <div><small>RANGE</small><span>10 / 25 / 50 KM</span><i>Set your own radius up to 100 km</i></div>
     </div>
   </section>
@@ -236,7 +237,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
         <div class="eyebrow" data-buy-eyebrow>NOW BOARDING · WAITLIST</div>
         <h2 class="disp h2" data-buy-title>Be on the first flight out.</h2>
         <p class="muted" style="font-size:18px" data-buy-copy>The first 20 units are built by hand in Adelaide. Join the waitlist and you'll get one email when they're ready, before anyone else. No payment now, no spam.</p>
-        <div class="photo" style="aspect-ratio:4/3"><img id="buyImg" src="img/sand.jpg" alt="" loading="lazy"></div>
+        <div class="photo" style="aspect-ratio:4/3"><img id="buyImg" src="img/grey.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="box">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
@@ -244,15 +245,16 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
         </div>
         <label>Case colour
           <select id="colour">
-            <option value="sand">Sand</option><option value="night">Night</option>
-            <option value="sage">Sage</option><option value="clay">Clay</option>
+            <option value="grey">Grey</option><option value="black">Black</option>
+            <option value="burgundy">Burgundy</option><option value="night">Night</option>
+            <option value="clay">Clay</option>
           </select>
         </label>
 
         <div id="shop" hidden>
           <a class="btn" id="buyBtn" href="#" style="width:100%;justify-content:center">Buy now with Stripe</a>
           <p class="note" style="margin-top:12px" id="stockNote"></p>
-          <p class="note">Secure checkout by Stripe. Cards, Apple Pay and Google Pay. Ships within 3 business days.</p>
+          <p class="note">Secure checkout by Stripe. Cards, Apple Pay and Google Pay. Each unit is tested before it ships, and we email you the tracking number when it goes out.</p>
         </div>
 
         <form id="waitlist" novalidate>
@@ -261,7 +263,8 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
             <label>Suburb (optional)<input type="text" name="suburb" autocomplete="address-level2" placeholder="Glenelg"></label>
             <label>Postcode (optional)<input type="text" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="5045"></label>
           </div>
-          <input type="hidden" name="colour" id="colourField" value="sand">
+          <input type="hidden" name="colour" id="colourField" value="grey">
+          <input type="hidden" name="_subject" value="New Sky Tracker waitlist sign-up">
           <label class="hp" aria-hidden="true">Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
           <button class="btn" type="submit" style="justify-content:center">Join the waitlist</button>
           <p class="note">We only use your email to tell you when Sky Tracker is ready. Unsubscribe any time by replying "stop".</p>
@@ -278,7 +281,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
     <details><summary>Is there a subscription or an app?</summary><p>No. It works on its own after a one-time setup from your phone's browser. The flight data is free for this use.</p></details>
     <details><summary>Does it work where I live?</summary><p>Anywhere in Australia with Wi-Fi and planes overhead. Cities and anywhere near an airport or flight path are busiest. Rural areas may be quieter, and you can widen the radius up to 100 km.</p></details>
     <details><summary>What's in the box?</summary><p>Sky Tracker, a right-angle USB-C cable and a setup card. Any USB phone charger powers it; the charger isn't included.</p></details>
-    <details><summary>Shipping and returns</summary><p>Australia only for now, by tracked post. Change your mind within 30 days and send it back in good condition for a refund. Our goods also come with guarantees that cannot be excluded under the Australian Consumer Law: if it's faulty, we'll repair, replace or refund it.</p></details>
+    <details><summary>Shipping and returns</summary><p>Australia only for now, by tracked post. Each unit is built and tested by hand, so we’ll email you the tracking number once yours is on its way. Change your mind within 30 days and send it back in good condition for a refund. Our goods also come with guarantees that cannot be excluded under the Australian Consumer Law: if it's faulty, we'll repair, replace or refund it.</p></details>
     <details><summary>Who makes it?</summary><p>One person in Adelaide, by hand: the case is 3D printed, each unit is assembled and tested before it's posted. Questions? Email <a data-email href="mailto:hello@example.com">hello@example.com</a>.</p></details>
     <details><summary>Is it for navigation?</summary><p>No. It's a hobby display for curiosity and fun. Never use it for flying, safety or navigation.</p></details>
   </section>
@@ -294,8 +297,8 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
 <script>
 (function(){
   var C = window.SKY || {};
-  var names = {sand:'SAND', night:'NIGHT', sage:'SAGE', clay:'CLAY'};
-  var colour = 'sand';
+  var names = {grey:'GREY', black:'BLACK', burgundy:'BURGUNDY', night:'NIGHT', clay:'CLAY'};
+  var colour = 'grey';
   var hero = document.getElementById('heroImg'), buyImg = document.getElementById('buyImg');
   var sel = document.getElementById('colour'), field = document.getElementById('colourField');
 
@@ -336,7 +339,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
     document.querySelectorAll('[data-cta]').forEach(function(a){ a.textContent = left > 0 ? 'Buy now' : 'Join the waitlist'; });
     document.querySelectorAll('[data-pricetag]').forEach(function(e){ e.textContent = (C.price || 'A$149') + (left > 0 ? ' · IN STOCK' : ' · SOLD OUT'); });
   }
-  setColour('sand');
+  setColour('grey');
 
   // Waitlist form -> Formspree (or any endpoint that accepts JSON)
   var form = document.getElementById('waitlist'), msg = document.getElementById('formMsg');
@@ -347,10 +350,14 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
     if (!C.waitlistEndpoint || /REPLACE_ME/.test(C.waitlistEndpoint)) { msg.className = 'err'; msg.textContent = 'The waitlist is not connected yet.'; return; }
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Joining…';
     fetch(C.waitlistEndpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-      .then(function(r){ if (!r.ok) throw 0;
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw j; }); })
+      .then(function(){
         msg.className = 'ok'; msg.textContent = "✓ YOU'RE ON THE LIST. WE'LL EMAIL YOU WHEN IT'S READY.";
         form.reset(); field.value = colour; btn.textContent = 'Joined'; })
-      .catch(function(){ msg.className = 'err'; msg.textContent = 'Something went wrong. Please try again in a minute.'; btn.disabled = false; btn.textContent = 'Join the waitlist'; });
+      .catch(function(j){
+        var e = j && j.errors && j.errors.map(function(x){ return x.message; }).join(' ');
+        msg.className = 'err'; msg.textContent = e || 'Something went wrong. Please try again in a minute.';
+        btn.disabled = false; btn.textContent = 'Join the waitlist'; });
   });
 
   // Scroll reveal

@@ -7,22 +7,23 @@ window.SKY = {
   salesOpen: false,
 
   price: "A$149",
-  shipping: "A$12 tracked post, Australia only",
+  shipping: "tracked post, Australia only",
   unitsLeft: 20,            // shown next to the buy button; set to 0 to show "sold out"
 
   // Stripe Payment Links (Stripe Dashboard > Payment Links > New).
   // One link per colour, or put the same link in all four and add a
-  // "Case colour" dropdown to the link in Stripe.
+  // "Case colour" dropdown (Grey, Black, Burgundy, Night, Clay) to the link in Stripe.
   stripe: {
-    sand:  "https://buy.stripe.com/REPLACE_ME",
-    night: "https://buy.stripe.com/REPLACE_ME",
-    sage:  "https://buy.stripe.com/REPLACE_ME",
-    clay:  "https://buy.stripe.com/REPLACE_ME"
+    grey:     "https://buy.stripe.com/REPLACE_ME",
+    black:    "https://buy.stripe.com/REPLACE_ME",
+    burgundy: "https://buy.stripe.com/REPLACE_ME",
+    night:    "https://buy.stripe.com/REPLACE_ME",
+    clay:     "https://buy.stripe.com/REPLACE_ME"
   },
 
   // Waitlist form endpoint (Formspree: formspree.io > New form > copy the
   // endpoint, it looks like https://formspree.io/f/abcdwxyz).
-  waitlistEndpoint: "https://formspree.io/f/REPLACE_ME",
+  waitlistEndpoint: "https://formspree.io/f/mwlodebo",
 
   contactEmail: "hello@example.com"
 };

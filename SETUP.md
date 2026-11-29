@@ -8,10 +8,11 @@ Everything you change lives in **`config.js`**.
 Repo → **Settings → Pages** → Source: *Deploy from a branch*, Branch: `main`, folder `/ (root)` → Save.
 The site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
 
-## 2. Waitlist (free)
-1. Sign up at formspree.io and create a form called "Sky Tracker waitlist".
-2. Copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`) into `waitlistEndpoint` in `config.js`.
-3. Submit the form once on the live site and confirm the email Formspree sends you.
+## 2. Waitlist (done)
+Connected to Formspree form `mwlodebo` (`waitlistEndpoint` in `config.js`). The page posts the
+form with JavaScript (Formspree's AJAX method), so visitors stay on the page and see a confirmation.
+Fields sent: email, suburb, postcode, colour. `_gotcha` is Formspree's spam honeypot.
+Submit it once on the live site and confirm the email Formspree sends you.
 
 Sign-ups arrive by email and are listed in the Formspree dashboard, where you can export them as CSV. The free plan covers 50 sign-ups a month.
 
@@ -20,9 +21,9 @@ Sign-ups arrive by email and are listed in the Formspree dashboard, where you ca
 2. **Products → Add product**: "Sky Tracker", A$149, one-off.
 3. **Payment Links → New**:
    - Collect customers' **shipping addresses**: Australia only.
-   - Add a **shipping rate**, e.g. A$12 tracked post.
+   - Add a **shipping rate** for tracked post (no delivery-time promise needed).
    - Limit quantity per order if you want (e.g. max 2).
-   - Either make one link per colour, or add a custom field "Case colour" (dropdown: Sand, Night, Sage, Clay).
+   - Either make one link per colour, or add a custom field "Case colour" (dropdown: Grey, Black, Burgundy, Night, Clay).
    - **After payment → Don't show confirmation page → Redirect** to `https://<your-username>.github.io/<repo-name>/thanks.html`.
 4. Paste the link(s) into `stripe` in `config.js`.
 5. Set `salesOpen: true` and `unitsLeft` to how many you have. Set `unitsLeft: 0` when you sell out and the page switches back to the waitlist.
@@ -30,7 +31,7 @@ Sign-ups arrive by email and are listed in the Formspree dashboard, where you ca
 Stripe emails each customer a receipt and shows you the order with its address. Turn on email notifications for successful payments.
 
 ## Checklist before you set `salesOpen: true`
-- Units are built and tested, so you can post within 3 business days, as the page promises.
+- Units are built and tested and ready to post. The page doesn't promise a shipping time.
 - The returns policy on the page (30-day change of mind, plus Australian Consumer Law guarantees) is one you're happy with.
 - `contactEmail` is a real inbox you check.
 - Product photos: the current images are **renders**, and the page says so. Swap in real photos once you have them.
