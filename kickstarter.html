@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Tracker on Kickstarter</title>
+<meta name="description" content="Sky Tracker is launching on Kickstarter. Back the first batch from A$115, made by hand in Adelaide.">
+<meta property="og:title" content="Sky Tracker is coming to Kickstarter">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--bg:#070B16;--panel:#0B1120;--line:#172033;--line2:#1B2539;--text:#EEF1F6;--muted:#AEB8C7;--dim:#6B7686;--amber:#FFB547;--green:#3BF08C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--amber)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em}
+.eyebrow{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:13px;letter-spacing:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1A1206;font-weight:700;text-decoration:none;padding:16px 26px;border-radius:12px;font-size:17px;border:0;cursor:pointer;transition:box-shadow .3s,transform .2s;font-family:inherit}
+.btn:hover{box-shadow:0 0 0 6px rgba(255,181,71,.18),0 12px 40px rgba(255,181,71,.35);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--amber);box-shadow:none}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes fly{0%{transform:translateX(-14vw)}100%{transform:translateX(114vw)}}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.logo b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);border:1px solid #3A2C14;padding:3px 7px;border-radius:4px}
+nav{display:flex;gap:26px;align-items:center}
+nav a.l{color:var(--muted);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--text)}
+@media (max-width:760px){nav a.l{display:none}}
+
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;animation:ticker 45s linear infinite;font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px 0}
+.ticker span{padding-right:48px;color:var(--muted)}.ticker b{color:var(--amber)}
+
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:56px 0 72px}
+@media (max-width:960px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(48px,7vw,84px);line-height:.92}
+.hero h1 span{color:var(--amber)}
+.hero p.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:520px}
+.live{display:flex;align-items:center;gap:10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+.photo{position:relative;border-radius:24px;overflow:hidden;background:#2a2724;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.cap{font-size:12px;color:var(--dim);margin-top:10px}
+.price{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
+.swatches{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line2);cursor:pointer;padding:0;transition:transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{border-color:var(--bg);outline:2px solid var(--amber)}
+.swname{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);margin-left:6px}
+
+section{padding:88px 0;border-top:1px solid var(--line)}
+.h2{font-size:clamp(38px,5vw,58px);line-height:1}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{border:1px solid var(--line2);background:var(--panel);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--amber)}
+.card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.card p{color:var(--muted);line-height:1.6}
+
+.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+@media (max-width:960px){.screens{grid-template-columns:repeat(2,1fr)}}
+.scr{background:#000;border-radius:18px;padding:10px;border:1px solid var(--line2)}
+.scr img{border-radius:8px;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.scr figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);padding:12px 4px 2px}
+.scr p{color:var(--muted);font-size:14px;line-height:1.5;padding:0 4px 4px}
+figure{margin:0}
+
+.gallery{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:40px}
+.gallery figure{border-radius:20px;overflow:hidden;background:#2a2724}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.gallery{grid-template-columns:1fr}.gallery figure:first-child{grid-row:auto}}
+
+.steps{border:1px solid var(--line2);border-radius:16px;overflow:hidden;font-family:'JetBrains Mono',monospace}
+.steps div{display:grid;grid-template-columns:70px 1fr 110px;gap:16px;padding:18px 22px;border-top:1px solid var(--line);align-items:center}
+.steps div:first-child{border-top:0;background:#0F1728;color:var(--dim);font-size:12px;letter-spacing:1px;padding:14px 22px}
+.steps b{color:var(--amber)} .steps span.t{font-family:Inter,sans-serif;font-size:17px} .steps em{font-style:normal;color:var(--green);font-size:13px}
+@media (max-width:620px){.steps div{grid-template-columns:44px 1fr}.steps em,.steps div:first-child span:last-child{display:none}}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-family:'JetBrains Mono',monospace}
+.specs div{padding:26px 0;border-bottom:1px solid var(--line)}
+.specs small{display:block;color:var(--dim);font-size:12px;letter-spacing:1px}
+.specs span{display:block;font-size:17px;margin-top:8px}
+.specs i{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:4px}
+
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:900px){.buy{grid-template-columns:1fr}}
+.box{border:1px solid var(--line2);background:var(--panel);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;letter-spacing:-2px;line-height:1}
+.muted{color:var(--muted);line-height:1.6}
+form{display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+input,select{background:#070B16;border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:14px;font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--amber);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:var(--dim);line-height:1.5}
+.ok{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:14px}
+.err{color:#FF6B6B;font-size:14px}
+.hp{position:absolute;left:-5000px}
+
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:'+';color:var(--amber);font-family:'JetBrains Mono',monospace}
+details[open] summary::after{content:'–'}
+details p{color:var(--muted);line-height:1.65;margin-top:12px;max-width:820px}
+
+footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px;line-height:1.6}
+.plane{position:absolute;top:96px;left:0;animation:fly 28s linear infinite;display:flex;align-items:center;opacity:.5;pointer-events:none}
+
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:36px}
+.tier{border:1px solid var(--line2);background:var(--panel);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+.tier:hover{transform:translateY(-6px);border-color:var(--amber)}
+.tier .amt{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;letter-spacing:-1.5px;line-height:1}
+.tier .lim{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);letter-spacing:1px}
+.tier p{color:var(--muted);line-height:1.55;font-size:15px}
+.tier.feat{border-color:var(--amber)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.how div{border-top:2px solid var(--amber);padding-top:16px}
+.how b{display:block;font-size:18px;margin-bottom:8px}
+.how p{color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#FFB547" stroke-width="2"/><circle cx="15" cy="15" r="7" fill="none" stroke="#FFB547" stroke-width="1.5"/><path d="M15 15 L24 6" stroke="#FFB547" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <b>Sky Tracker</b><span class="tag">ADL</span>
+    </a>
+    <nav>
+      <a class="l" href="./">Home</a>
+      <a class="l" href="./#screens">Screens</a>
+      <a class="l" href="#tiers">Rewards</a>
+      <a class="btn" href="#" data-ks style="padding:11px 18px;font-size:15px">Notify me</a>
+    </nav>
+  </header>
+</div>
+
+<main class="wrap">
+  <div class="hero">
+    <div style="display:flex;flex-direction:column;gap:26px">
+      <div class="eyebrow live up"><i></i><span data-ks-status>COMING SOON TO KICKSTARTER</span></div>
+      <h1 class="disp up" style="animation-delay:.1s">Back the<br><span>first batch.</span></h1>
+      <p class="lead up" style="animation-delay:.2s">Sky Tracker is launching on Kickstarter to fund the first production run: about 75 units, printed, built and tested by hand in Adelaide. Backers get the lowest price it will ever have, from A$115.</p>
+      <div class="price up" style="animation-delay:.3s">
+        <a class="btn" href="#" data-ks>Notify me on Kickstarter</a>
+        <a class="btn ghost" href="./#buy">Join the email list</a>
+      </div>
+      <p class="note up" style="animation-delay:.35s" data-ks-note>The Kickstarter page goes up once the prototype photos and video are ready. Until then, join the email list and you'll hear the day it launches.</p>
+    </div>
+    <figure class="up" style="animation-delay:.2s">
+      <div class="photo"><img src="img/grey.jpg" alt="Sky Tracker in Grey on a desk next to a phone and a mug" width="1400" height="1050"></div>
+      <figcaption class="cap">Render of the final design. The Kickstarter page will show photos and video of the working prototype.</figcaption>
+    </figure>
+  </div>
+
+  <section id="tiers" class="reveal">
+    <div class="eyebrow">PLANNED REWARDS</div>
+    <h2 class="disp h2" style="margin-top:16px">Pick your seat.</h2>
+    <div class="tiers">
+      <div class="tier"><span class="lim">FIRST 30</span><span class="amt">A$115</span><b>Super early bird</b><p>One Sky Tracker in the colour of your choice.</p></div>
+      <div class="tier feat"><span class="lim">NEXT 70</span><span class="amt">A$125</span><b>Early bird</b><p>One Sky Tracker in the colour of your choice.</p></div>
+      <div class="tier"><span class="lim">KICKSTARTER PRICE</span><span class="amt">A$135</span><b>Sky Tracker</b><p>One Sky Tracker, still under the A$149 shop price.</p></div>
+      <div class="tier"><span class="lim">LIMITED 15</span><span class="amt">A$249</span><b>Two-pack</b><p>Two Sky Trackers, colours of your choice. One for you, one for the plane nut in your life.</p></div>
+      <div class="tier"><span class="lim">LIMITED 20</span><span class="amt">A$179</span><b>Founders' edition</b><p>A numbered engraving under the screen, a signed card and the colour of your choice.</p></div>
+      <div class="tier"><span class="lim">ANYONE</span><span class="amt">A$10</span><b>Thank you</b><p>Your name on the backers page of this website, plus every project update.</p></div>
+    </div>
+    <p class="cap" style="margin-top:14px">Planned rewards; final prices are set on the Kickstarter page. Every unit includes a right-angle USB-C cable (charger not included). Colours: Grey, Black, Burgundy, Night, Clay. Shipping within Australia added at checkout.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2 class="disp h2" style="margin:16px 0 36px">All or nothing.</h2>
+    <div class="how">
+      <div><b>1. Pledge</b><p>Choose a reward on Kickstarter. Your card is only charged if the campaign reaches its goal.</p></div>
+      <div><b>2. We build</b><p>Funding pays for parts in bulk, compliance testing and packaging. You get an update at least every two weeks.</p></div>
+      <div><b>3. It ships</b><p>Every unit is tested before it's posted by tracked post. Delivery dates on Kickstarter are estimates, and we'll tell you straight away if anything moves.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
+    <h2 class="disp h2">Don't miss the 30 super early birds.</h2>
+    <p class="muted" style="font-size:18px;max-width:560px">Tap "Notify me" on Kickstarter, or join the email list, and you'll hear the moment it goes live.</p>
+    <div class="price" style="justify-content:center">
+      <a class="btn" href="#" data-ks>Notify me on Kickstarter</a>
+      <a class="btn ghost" href="./#buy">Join the email list</a>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Designed, printed and tested by hand in Adelaide, South Australia.</span>
+    <span>Not for navigation. Aircraft data: <a href="https://flyitalyadsb.com" rel="noopener">FlyItalyADSB</a> (CC BY-SA 4.0). Not affiliated with any airline or with Kickstarter.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var C = window.SKY || {}, url = C.kickstarterUrl, live = !!C.kickstarterLive;
+  var ready = url && !/REPLACE_ME/.test(url);
+  document.querySelectorAll('[data-ks]').forEach(function(a){
+    if (ready) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; if (live) a.textContent = 'Back it on Kickstarter'; }
+    else { a.href = './#buy'; if (a.textContent.indexOf('Kickstarter') > -1) a.textContent = 'Get notified'; }
+  });
+  var st = document.querySelector('[data-ks-status]');
+  if (live) st.textContent = 'LIVE ON KICKSTARTER NOW';
+  var note = document.querySelector('[data-ks-note]');
+  if (ready) note.textContent = live ? 'Pledges are only charged if the campaign reaches its goal.' : 'Tap "Notify me" on the Kickstarter page and Kickstarter will email you the moment it launches.';
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>

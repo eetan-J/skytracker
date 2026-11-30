@@ -25,5 +25,11 @@ window.SKY = {
   // endpoint, it looks like https://formspree.io/f/abcdwxyz).
   waitlistEndpoint: "https://formspree.io/f/mwlodebo",
 
+  // Kickstarter: paste your pre-launch page link here (it works for "Notify me"
+  // before launch and becomes the campaign page on launch day). Set
+  // kickstarterLive to true on launch day so the buttons say "Back it".
+  kickstarterUrl: "https://www.kickstarter.com/REPLACE_ME",
+  kickstarterLive: false,
+
   contactEmail: "hello@example.com"
 };

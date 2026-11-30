@@ -35,3 +35,10 @@ Stripe emails each customer a receipt and shows you the order with its address. 
 - The returns policy on the page (30-day change of mind, plus Australian Consumer Law guarantees) is one you're happy with.
 - `contactEmail` is a real inbox you check.
 - Product photos: the current images are **renders**, and the page says so. Swap in real photos once you have them.
+
+## 4. Kickstarter
+- `kickstarter.html` is the site's Kickstarter page (planned rewards, how it works). The home page links to it.
+- Once your Kickstarter pre-launch page exists, paste its link into `kickstarterUrl` in `config.js`. Until then the buttons send people to the email list.
+- On launch day set `kickstarterLive: true` so the buttons say "Back it on Kickstarter".
+- If you change prices on Kickstarter, update the tier cards in `kickstarter.html` to match.
+- Kickstarter doesn't allow photorealistic renders for hardware, so the campaign itself needs real prototype photos. The renders are fine on this site because they're labelled.

@@ -20,7 +20,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:var(--amber)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 .mono{font-family:'JetBrains Mono',monospace}
 .disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em}
@@ -81,7 +81,7 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
 @media (max-width:960px){.screens{grid-template-columns:repeat(2,1fr)}}
 .scr{background:#000;border-radius:18px;padding:10px;border:1px solid var(--line2)}
-.scr img{border-radius:8px;image-rendering:auto}
+.scr img{border-radius:8px;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
 .scr figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);padding:12px 4px 2px}
 .scr p{color:var(--muted);font-size:14px;line-height:1.5;padding:0 4px 4px}
 figure{margin:0}
@@ -145,6 +145,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
       <a class="l" href="#screens">Screens</a>
       <a class="l" href="#design">Design</a>
       <a class="l" href="#faq">FAQ</a>
+      <a class="l" href="kickstarter.html">Kickstarter</a>
       <a class="btn" href="#buy" data-cta style="padding:11px 18px;font-size:15px">Join the waitlist</a>
     </nav>
   </header>
@@ -229,6 +230,17 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
       <div><small>CASE</small><span>GREY · BLACK · BURGUNDY · NIGHT · CLAY</span></div>
       <div><small>RANGE</small><span>10 / 25 / 50 KM</span><i>Set your own radius up to 100 km</i></div>
     </div>
+  </section>
+
+  <section class="reveal" style="padding:56px 0">
+    <a href="kickstarter.html" class="card" style="text-decoration:none;color:inherit;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+        <span class="eyebrow" data-ks-home>COMING SOON TO KICKSTARTER</span>
+        <h3 style="font-size:32px">Back the first batch from A$115.</h3>
+        <p>We're launching on Kickstarter to fund the first production run. Backers get the lowest price it will ever have.</p>
+      </div>
+      <span class="btn">See the rewards</span>
+    </a>
   </section>
 
   <section id="buy" class="reveal">
@@ -339,6 +351,7 @@ footer{padding:32px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
     document.querySelectorAll('[data-cta]').forEach(function(a){ a.textContent = left > 0 ? 'Buy now' : 'Join the waitlist'; });
     document.querySelectorAll('[data-pricetag]').forEach(function(e){ e.textContent = (C.price || 'A$149') + (left > 0 ? ' · IN STOCK' : ' · SOLD OUT'); });
   }
+  if (C.kickstarterLive) { var k = document.querySelector('[data-ks-home]'); if (k) k.textContent = 'LIVE ON KICKSTARTER NOW'; }
   setColour('grey');
 
   // Waitlist form -> Formspree (or any endpoint that accepts JSON)
